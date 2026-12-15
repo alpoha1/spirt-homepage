@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0614">
+  <meta name="description" content="домашняя страничка sedr — проекты и ссылки.">
+  <title>spirt // хуйня страничка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="flappy" aria-hidden="true"></canvas>
+  <div class="grid-floor" aria-hidden="true"></div>
+
+  <main class="window">
+
+    <!-- заголовок окна -->
+    <div class="titlebar">
+      <span class="path">/home/sedr</span>
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+
+    <div class="body">
+
+      <!-- бегущая строка -->
+      <div class="ticker" aria-label="добро пожаловать на мою домашнюю страничку">
+        <div class="ticker-track" aria-hidden="true">
+          <span> добро пожаловать на мою публичную хуйню </span>
+          <span> добро пожаловать на мою ебаную страничку </span>
+        </div>
+      </div>
+
+      <h1 class="glitch" data-text="привет я sedr">привет я sedr</h1>
+
+      <!-- блок «обо мне» + аватарка -->
+      <section class="about">
+        <div class="about-text">
+          <p class="prompt">&gt; whoami<span class="cursor" aria-hidden="true"></span></p>
+          <p class="tagline">делаю тру хуйню</p>
+          <p class="status">[ 502 ] [ 503 ] [ 404 ]</p>
+          <p class="note">True <s>Adam</s> Вайбкодер №2 </p>
+        </div>
+        <!-- замени на свою картинку: <img src="avatar.png" alt="" width="160" height="160"> -->
+        <div class="avatar" aria-hidden="true"><span>s.</span></div>
+      </section>
+
+      <h2 id="projects"><span class="hash">//</span> мои проекты</h2>
+
+      <a class="card" href="https://chat.spirt.top" target="_blank" rel="noopener noreferrer">
+        <span class="card-title">SpirtChat</span>
+        <span class="card-sub">моя соцсеть и мессенджер</span>
+        <span class="tag live">online</span>
+      </a>
+
+      <a class="card" href="https://t.me/spirt_robot">
+        <span class="card-title">spirt bot</span>
+        <span class="card-sub">телеграм-бот</span>
+        <span class="tag live">online</span>
+      </a>
+
+      <div class="card soon">
+        <span class="card-title">Spirt Git</span>
+        <span class="card-sub">код и разработки</span>
+        <span class="tag">скоро</span>
+      </div>
+<!--
+      <div class="card soon">
+        <span class="card-title">Spirt ID</span>
+        <span class="card-sub">единый аккаунт</span>
+        <span class="tag">в планах</span>
+      </div>
+-->
+      <footer>
+        <p class="links">
+          телеграм: <a href="https://t.me/seedrx">@seedrx</a>
+          <span class="sep">|</span>
+          канал: <a href="https://t.me/spirt_roinfo">@spirt_roinfo</a>
+          чайхана: <a href="https://t.me/chaikhana48">@chaikhana48</a>
+        </p>
+        <p class="counter-row">
+          посетителей:
+          <!-- пока просто цифры, потом подключишь настоящий счётчик -->
+          <span class="counter" aria-label="счётчик посетителей">671488</span>
+        </p>
+        <p class="made">сделано вайбкодом в <span id="year">2026</span> году</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="flappy.js" defer></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
