@@ -1,0 +1,245 @@
+:root{
+  --bg:#0a0614;
+  --panel:#0e0a1f;
+  --cyan:#00f0ff;
+  --magenta:#ff2bd6;
+  --yellow:#f9f002;
+  --green:#39ff14;
+  --text:#d6d0f0;
+  --dim:#8a82b3;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:28px 14px 70px;
+  min-height:100vh;
+  color:var(--text);
+  font-family:"Share Tech Mono",monospace;
+  background:
+    radial-gradient(ellipse at 50% 0%,#2a0f4d 0%,transparent 60%),
+    linear-gradient(#0a0614,#120824 70%,#1a0a30);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+
+/* флэппи-бёрд на фоне (рисуется в flappy.js) */
+#flappy{
+  position:fixed;
+  inset:0;
+  width:100%;height:100%;
+  z-index:-2;
+  pointer-events:none;
+  opacity:.6;
+}
+
+/* неоновая сетка-пол */
+.grid-floor{
+  position:fixed;
+  left:-50%;right:-50%;bottom:0;
+  height:45vh;
+  z-index:-1;
+  background:
+    linear-gradient(transparent 95%,var(--magenta) 100%) 0 0/100% 40px,
+    linear-gradient(90deg,transparent 95%,var(--magenta) 100%) 0 0/60px 100%;
+  opacity:.45;
+  transform:perspective(380px) rotateX(62deg);
+  transform-origin:50% 100%;
+  mask-image:linear-gradient(transparent,#000 70%);
+  -webkit-mask-image:linear-gradient(transparent,#000 70%);
+}
+
+/* сканлайны поверх всего */
+body::after{
+  content:"";
+  position:fixed;inset:0;
+  pointer-events:none;
+  z-index:10;
+  background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.22) 2px 3px);
+}
+
+.window{
+  max-width:640px;
+  margin:0 auto;
+  background:rgba(14,10,31,.9);
+  border:2px solid var(--cyan);
+  box-shadow:0 0 0 1px #000,0 0 24px rgba(0,240,255,.35),8px 8px 0 var(--magenta);
+}
+
+.titlebar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 14px;
+  background:var(--cyan);
+  color:#05020d;
+  font-family:VT323,monospace;
+  font-size:22px;
+  letter-spacing:.06em;
+}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border:2px solid #05020d;display:block}
+.dots i:last-child{background:#05020d}
+
+.body{padding:28px 28px 24px}
+
+/* бегущая строка */
+.ticker{
+  overflow:hidden;white-space:nowrap;
+  padding:10px 0;
+  background:#000;
+  border:1px solid var(--green);
+  box-shadow:inset 0 0 12px rgba(57,255,20,.2);
+}
+.ticker-track{display:inline-flex;animation:scroll 22s linear infinite}
+.ticker span{
+  font-family:VT323,monospace;
+  font-size:22px;
+  color:var(--green);
+  text-shadow:0 0 6px rgba(57,255,20,.7);
+  padding-right:2ch;
+}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* заголовок с RGB-расщеплением */
+.glitch{
+  position:relative;
+  margin:44px 0 38px;
+  text-align:center;
+  font-family:Orbitron,sans-serif;
+  font-weight:900;
+  font-size:clamp(26px,7.4vw,44px);
+  line-height:1.15;
+  color:#fff;
+  text-shadow:0 0 14px rgba(0,240,255,.6);
+}
+.glitch::before,.glitch::after{
+  content:attr(data-text);
+  position:absolute;inset:0;
+  pointer-events:none;
+}
+.glitch::before{color:var(--magenta);transform:translate(-3px,0);mix-blend-mode:screen;animation:glitch-a 5s infinite steps(1)}
+.glitch::after{color:var(--cyan);transform:translate(3px,0);mix-blend-mode:screen;animation:glitch-b 5s infinite steps(1)}
+@keyframes glitch-a{
+  0%,92%,100%{transform:translate(-3px,0);clip-path:none}
+  93%{transform:translate(-9px,-2px);clip-path:inset(10% 0 55% 0)}
+  96%{transform:translate(6px,2px);clip-path:inset(60% 0 8% 0)}
+}
+@keyframes glitch-b{
+  0%,92%,100%{transform:translate(3px,0);clip-path:none}
+  94%{transform:translate(9px,2px);clip-path:inset(50% 0 20% 0)}
+  97%{transform:translate(-6px,-2px);clip-path:inset(5% 0 70% 0)}
+}
+
+/* обо мне */
+.about{display:flex;gap:26px;align-items:flex-start;justify-content:space-between}
+.about-text{flex:1;min-width:0}
+.prompt{margin:0 0 8px;color:var(--cyan);font-size:18px}
+.cursor{display:inline-block;width:.6em;height:1em;margin-left:4px;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tagline{
+  margin:0 0 10px;
+  font-family:Orbitron,sans-serif;
+  font-weight:700;
+  font-size:clamp(18px,4.6vw,26px);
+  line-height:1.25;
+  text-transform:uppercase;
+  color:var(--yellow);
+  text-shadow:0 0 10px rgba(249,240,2,.45);
+}
+.status{margin:0 0 14px;color:var(--green);font-size:15px;text-shadow:0 0 6px rgba(57,255,20,.6)}
+.note{margin:0;font-size:15px;color:var(--dim);border-left:2px solid var(--magenta);padding-left:12px}
+
+.avatar{
+  flex:none;
+  width:min(38%,170px);
+  aspect-ratio:1;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#2a0f4d,#12082a);
+  border:2px solid var(--magenta);
+  box-shadow:0 0 18px rgba(255,43,214,.45),inset 0 0 18px rgba(255,43,214,.25);
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+}
+.avatar span{font-family:Orbitron,sans-serif;font-weight:900;font-size:56px;color:var(--magenta);text-shadow:0 0 14px var(--magenta)}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover}
+
+h2{
+  margin:40px 0 18px;
+  font-family:Orbitron,sans-serif;
+  font-weight:700;
+  font-size:24px;
+  color:var(--cyan);
+  text-shadow:0 0 10px rgba(0,240,255,.5);
+}
+.hash{color:var(--magenta)}
+
+/* карточки-проекты */
+.card{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr auto;
+  grid-template-areas:"title tag" "sub tag";
+  align-items:center;
+  column-gap:14px;
+  margin-bottom:14px;
+  padding:16px 18px;
+  text-decoration:none;
+  color:var(--text);
+  background:#120d28;
+  border:1px solid #3a2d6b;
+  border-left:5px solid var(--cyan);
+  transition:background .15s,box-shadow .15s,transform .15s;
+}
+.card-title{grid-area:title;font-family:Orbitron,sans-serif;font-weight:700;font-size:20px;color:#fff}
+.card-sub{grid-area:sub;font-size:15px;color:var(--dim)}
+.tag{
+  grid-area:tag;
+  padding:3px 8px;
+  border:1px solid var(--dim);
+  color:var(--dim);
+  font-size:13px;
+  text-transform:uppercase;
+}
+.tag.live{border-color:var(--green);color:var(--green);text-shadow:0 0 6px rgba(57,255,20,.6)}
+.card.soon{border-left-color:var(--magenta);opacity:.8}
+
+a.card:hover{background:#1a1238;box-shadow:0 0 18px rgba(0,240,255,.35);transform:translateX(4px)}
+a.card:hover .card-title::before{content:"> ";color:var(--cyan)}
+a:focus-visible{outline:2px dashed var(--yellow);outline-offset:3px}
+
+/* подвал */
+footer{margin-top:34px;padding-top:22px;border-top:1px dashed #3a2d6b;text-align:center}
+footer p{margin:0 0 18px}
+.links{font-size:17px}
+.sep{color:var(--magenta);margin:0 8px}
+footer a{color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+footer a:hover{color:var(--yellow)}
+.counter-row{font-size:17px}
+.counter{
+  display:inline-block;
+  margin-left:6px;
+  padding:6px 14px;
+  background:#000;
+  border:1px solid var(--green);
+  box-shadow:inset 0 0 10px rgba(57,255,20,.25);
+  font-family:VT323,monospace;
+  font-size:28px;
+  letter-spacing:.22em;
+  color:var(--green);
+  text-shadow:0 0 8px rgba(57,255,20,.8);
+  vertical-align:middle;
+}
+.made{font-size:14px;color:var(--dim);margin-bottom:0}
+
+@media(max-width:480px){
+  .body{padding:20px 16px 18px}
+  .about{flex-direction:column-reverse;align-items:stretch}
+  .avatar{width:150px;align-self:center}
+  .ticker span{font-size:19px}
+  .card{padding:14px}
+  .window{box-shadow:0 0 0 1px #000,0 0 24px rgba(0,240,255,.35),5px 5px 0 var(--magenta)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .ticker-track,.glitch::before,.glitch::after,.cursor{animation:none}
+  .card{transition:none}
+}
